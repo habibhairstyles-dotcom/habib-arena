@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>Habib Arena — Unisex Hairstylist Portfolio</title>
+<title>Habib Arena — Unisex Hairstylist</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -16,7 +16,7 @@
     --muted: #9E9990;
     --gold: #D4AF37;
     --lavender: #A78BFA;
-    --border: rgba(255, 255, 255, 0.1);
+    --border: rgba(255, 255, 255, 0.12);
     --danger: #F87171;
     --ok: #34D399;
   }
@@ -30,26 +30,14 @@
 
   html, body {
     width: 100%;
-    height: 100%;
+    min-height: 100%;
     background: var(--bg);
     color: var(--cream);
     font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     overflow-x: hidden;
   }
 
-  /* Subtle editorial grain */
-  body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 999;
-    opacity: 0.035;
-    background-image: radial-gradient(rgba(255,255,255,0.6) 0.5px, transparent 0.5px);
-    background-size: 3px 3px;
-  }
-
-  /* ================= WELCOME COVER OVERLAY ================= */
+  /* ================= WELCOME COVER ================= */
   #welcomeCover {
     position: fixed;
     inset: 0;
@@ -57,15 +45,15 @@
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
-    padding: 28px 22px 36px;
-    background: #0B0B0D;
-    transition: opacity 0.45s ease, transform 0.45s ease, visibility 0.45s;
+    padding: 28px 22px 40px;
+    background: radial-gradient(circle at 70% 20%, #2b213a 0%, #141418 48%, #0B0B0D 100%);
+    transition: opacity 0.35s ease, visibility 0.35s ease;
   }
   #welcomeCover.hide {
     opacity: 0;
-    transform: scale(1.04);
     visibility: hidden;
     pointer-events: none;
+    display: none;
   }
   .cover-bg {
     position: absolute;
@@ -80,7 +68,7 @@
     position: absolute;
     inset: 0;
     z-index: 1;
-    background: linear-gradient(180deg, rgba(11,11,13,0.18) 0%, rgba(11,11,13,0.45) 45%, rgba(11,11,13,0.96) 92%);
+    background: linear-gradient(180deg, rgba(11,11,13,0.2) 0%, rgba(11,11,13,0.5) 45%, rgba(11,11,13,0.96) 92%);
   }
   .cover-content {
     position: relative;
@@ -95,9 +83,8 @@
     gap: 7px;
     padding: 6px 12px;
     border-radius: 999px;
-    background: rgba(20, 20, 24, 0.72);
+    background: rgba(20, 20, 24, 0.78);
     border: 1px solid rgba(212, 175, 55, 0.45);
-    backdrop-filter: blur(12px);
     font-size: 11px;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -115,11 +102,9 @@
   .welcome-title {
     font-family: 'Syne', sans-serif;
     font-size: clamp(32px, 9vw, 48px);
-    line-height: 1.02;
+    line-height: 1.03;
     font-weight: 800;
-    letter-spacing: -0.02em;
     margin-bottom: 10px;
-    text-shadow: 0 4px 20px rgba(0,0,0,0.65);
   }
   .welcome-title span {
     background: linear-gradient(90deg, var(--gold), #FDE68A, var(--lavender));
@@ -128,10 +113,9 @@
   }
   .welcome-sub {
     font-size: 14px;
-    color: rgba(245, 240, 232, 0.86);
+    color: rgba(245, 240, 232, 0.85);
     line-height: 1.5;
     margin-bottom: 22px;
-    max-width: 380px;
   }
   .btn-enter {
     width: 100%;
@@ -143,24 +127,19 @@
     font-family: 'Syne', sans-serif;
     font-weight: 800;
     font-size: 15px;
-    letter-spacing: 0.03em;
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
     box-shadow: 0 10px 28px rgba(212, 175, 55, 0.35);
-    transition: transform 0.15s ease;
   }
-  .btn-enter:active { transform: scale(0.98); }
 
-  /* ================= APP LAYOUT & PAGES ================= */
+  /* ================= APP LAYOUT ================= */
   #app {
-    min-height: 100dvh;
+    min-height: 100vh;
     padding-bottom: 100px;
-    position: relative;
   }
-
   .top-mini-bar {
     position: fixed;
     top: 0;
@@ -171,7 +150,7 @@
     align-items: center;
     justify-content: space-between;
     padding: 14px 18px;
-    background: linear-gradient(180deg, rgba(11,11,13,0.78) 0%, transparent 100%);
+    background: linear-gradient(180deg, rgba(11,11,13,0.85) 0%, transparent 100%);
     pointer-events: none;
   }
   .brand-mark {
@@ -192,9 +171,8 @@
     font-weight: 600;
     padding: 5px 11px;
     border-radius: 999px;
-    background: rgba(20, 20, 24, 0.72);
+    background: rgba(20, 20, 24, 0.8);
     border: 1px solid var(--border);
-    backdrop-filter: blur(10px);
     color: var(--ok);
     display: flex;
     align-items: center;
@@ -210,24 +188,22 @@
 
   .page {
     display: none;
-    min-height: 100dvh;
-    animation: fadeUp 0.28s ease;
+    min-height: 100vh;
   }
-  .page.active { display: block; }
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(10px); }
-    to { opacity: 1; transform: translateY(0); }
+  .page.active {
+    display: block;
   }
 
-  /* ================= PAGE 1: FULL-BLEED PROFILE HERO ================= */
+  /* ================= PROFILE HERO ================= */
   .hero-wrap {
     position: relative;
     width: 100%;
-    min-height: 100dvh;
+    min-height: 100vh;
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
     padding: 96px 20px 112px;
+    background: radial-gradient(circle at 70% 20%, #2b213a 0%, #141418 48%, #0B0B0D 100%);
     overflow: hidden;
   }
   .hero-img {
@@ -243,7 +219,7 @@
     position: absolute;
     inset: 0;
     z-index: 1;
-    background: linear-gradient(180deg, rgba(11,11,13,0.22) 0%, rgba(11,11,13,0.38) 40%, rgba(11,11,13,0.92) 78%, rgba(11,11,13,1) 100%);
+    background: linear-gradient(180deg, rgba(11,11,13,0.2) 0%, rgba(11,11,13,0.4) 40%, rgba(11,11,13,0.92) 80%, rgba(11,11,13,1) 100%);
   }
   .hero-content {
     position: relative;
@@ -256,10 +232,9 @@
     font-family: 'Syne', sans-serif;
     font-size: clamp(30px, 8.5vw, 44px);
     font-weight: 800;
-    line-height: 1.05;
     margin-bottom: 6px;
-    user-select: none;
     cursor: pointer;
+    user-select: none;
   }
   .hero-role {
     font-size: 14px;
@@ -270,7 +245,7 @@
   .hero-bio {
     font-size: 13.5px;
     line-height: 1.55;
-    color: rgba(245, 240, 232, 0.85);
+    color: rgba(245, 240, 232, 0.86);
     margin-bottom: 18px;
   }
   .stats-row {
@@ -280,9 +255,8 @@
     margin-bottom: 18px;
   }
   .stat-card {
-    background: rgba(20, 20, 24, 0.72);
+    background: rgba(20, 20, 24, 0.78);
     border: 1px solid var(--border);
-    backdrop-filter: blur(12px);
     border-radius: 14px;
     padding: 11px 10px;
     text-align: center;
@@ -291,7 +265,6 @@
     font-family: 'Syne', sans-serif;
     font-weight: 800;
     font-size: 17px;
-    color: var(--cream);
   }
   .stat-lbl {
     font-size: 11px;
@@ -313,53 +286,43 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 7px;
     text-decoration: none;
-    transition: transform 0.15s ease;
   }
-  .btn-primary:active, .btn-secondary:active { transform: scale(0.97); }
   .btn-primary {
     background: linear-gradient(135deg, var(--gold), #E8C547);
     color: #0B0B0D;
   }
   .btn-secondary {
-    background: rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.1);
     color: var(--cream);
     border: 1px solid var(--border);
-    backdrop-filter: blur(10px);
   }
 
-  /* ================= INNER PAGES CONTAINER ================= */
+  /* ================= INNER PAGES ================= */
   .container {
     max-width: 680px;
     margin: 0 auto;
     padding: 72px 18px 24px;
   }
-  .page-head {
-    margin-bottom: 18px;
-  }
+  .page-head { margin-bottom: 18px; }
   .page-title {
     font-family: 'Syne', sans-serif;
     font-size: 28px;
     font-weight: 800;
-    line-height: 1.1;
   }
   .page-sub {
     font-size: 13px;
     color: var(--muted);
-    margin-top: 5px;
+    margin-top: 4px;
   }
 
-  /* Filter chips */
   .chips {
     display: flex;
     gap: 8px;
     overflow-x: auto;
     padding-bottom: 6px;
     margin-bottom: 16px;
-    scrollbar-width: none;
   }
-  .chips::-webkit-scrollbar { display: none; }
   .chip {
     flex-shrink: 0;
     padding: 8px 14px;
@@ -377,8 +340,7 @@
     border-color: var(--cream);
   }
 
-  /* ================= PHOTOS GRID ================= */
-  .photo-grid {
+  .photo-grid, .video-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 12px;
@@ -388,7 +350,7 @@
     border-radius: 16px;
     overflow: hidden;
     aspect-ratio: 4/5;
-    background: var(--card);
+    background: var(--card-2);
     border: 1px solid var(--border);
     cursor: pointer;
   }
@@ -397,13 +359,11 @@
     height: 100%;
     object-fit: cover;
     display: block;
-    transition: transform 0.35s ease;
   }
-  .photo-card:hover img { transform: scale(1.04); }
   .photo-cap {
     position: absolute;
     left: 0; right: 0; bottom: 0;
-    padding: 26px 10px 10px;
+    padding: 24px 10px 10px;
     background: linear-gradient(180deg, transparent, rgba(11,11,13,0.92));
     font-size: 12px;
     font-weight: 600;
@@ -417,18 +377,11 @@
     text-transform: uppercase;
     padding: 4px 8px;
     border-radius: 999px;
-    background: rgba(11,11,13,0.72);
-    backdrop-filter: blur(8px);
+    background: rgba(11,11,13,0.78);
     color: var(--gold);
     border: 1px solid rgba(212,175,55,0.35);
   }
 
-  /* ================= VIDEOS / REELS GRID ================= */
-  .video-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
-  }
   .video-card {
     background: var(--card);
     border: 1px solid var(--border);
@@ -440,13 +393,6 @@
     width: 100%;
     aspect-ratio: 9/14;
     background: #000;
-  }
-  .video-frame iframe {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    border: none;
   }
   .video-info {
     padding: 10px 12px;
@@ -462,7 +408,6 @@
     font-weight: 600;
   }
 
-  /* ================= DETAILS PAGE ================= */
   .info-card {
     background: var(--card);
     border: 1px solid var(--border);
@@ -476,9 +421,6 @@
     font-weight: 700;
     color: var(--gold);
     margin-bottom: 12px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
   }
   .skill-tags {
     display: flex;
@@ -491,12 +433,11 @@
     background: var(--card-2);
     border: 1px solid var(--border);
     font-size: 12.5px;
-    font-weight: 500;
   }
   .timeline-item {
-    border-left: 2px solid rgba(212, 175, 55, 0.45);
+    border-left: 2px solid rgba(212, 175, 55, 0.5);
     padding-left: 14px;
-    margin-bottom: 14px;
+    margin-bottom: 12px;
   }
   .timeline-item:last-child { margin-bottom: 0; }
   .tl-role { font-size: 14px; font-weight: 700; }
@@ -505,19 +446,13 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 11px 0;
+    padding: 10px 0;
     border-bottom: 1px solid var(--border);
     font-size: 13.5px;
-    gap: 10px;
   }
   .contact-row:last-child { border-bottom: none; padding-bottom: 0; }
-  .contact-row a {
-    color: var(--gold);
-    text-decoration: none;
-    font-weight: 600;
-  }
+  .contact-row a { color: var(--gold); text-decoration: none; font-weight: 600; }
 
-  /* ================= HIDDEN OWNER PANEL ================= */
   .form-group { margin-bottom: 12px; }
   .form-group label {
     display: block;
@@ -535,10 +470,6 @@
     color: var(--cream);
     font-family: inherit;
     font-size: 13.5px;
-    outline: none;
-  }
-  .form-group input:focus, .form-group textarea:focus {
-    border-color: var(--gold);
   }
   .owner-list-item {
     display: flex;
@@ -552,27 +483,14 @@
     margin-bottom: 8px;
   }
   .owner-list-item img {
-    width: 44px;
-    height: 44px;
+    width: 42px;
+    height: 42px;
     border-radius: 8px;
     object-fit: cover;
-    flex-shrink: 0;
   }
-  .owner-list-meta {
-    flex: 1;
-    min-width: 0;
-  }
-  .owner-list-meta div {
-    font-size: 13px;
-    font-weight: 600;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .owner-list-meta span {
-    font-size: 11px;
-    color: var(--muted);
-  }
+  .owner-list-meta { flex: 1; min-width: 0; }
+  .owner-list-meta div { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .owner-list-meta span { font-size: 11px; color: var(--muted); }
   .btn-del {
     padding: 6px 10px;
     border-radius: 8px;
@@ -584,7 +502,7 @@
     cursor: pointer;
   }
 
-  /* ================= INSTAGRAM-STYLE FLOATING BOTTOM DOCK ================= */
+  /* ================= FLOATING BOTTOM DOCK ================= */
   .bottom-dock {
     position: fixed;
     left: 50%;
@@ -596,16 +514,16 @@
     gap: 6px;
     padding: 8px 10px;
     border-radius: 999px;
-    background: rgba(20, 20, 24, 0.82);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    backdrop-filter: blur(18px);
+    background: rgba(20, 20, 24, 0.88);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    backdrop-filter: blur(16px);
     box-shadow: 0 12px 34px rgba(0,0,0,0.65);
   }
   .dock-btn {
     border: none;
     background: transparent;
     color: var(--muted);
-    padding: 9px 14px;
+    padding: 9px 13px;
     border-radius: 999px;
     display: flex;
     align-items: center;
@@ -613,30 +531,21 @@
     font-size: 12px;
     font-weight: 600;
     cursor: pointer;
-    transition: all 0.2s ease;
   }
-  .dock-btn svg {
-    width: 19px;
-    height: 19px;
-  }
+  .dock-btn svg { width: 18px; height: 18px; }
   .dock-btn.active {
     background: var(--cream);
     color: #0B0B0D;
   }
-  .dock-btn.owner-only {
-    display: none;
-  }
-  body.owner-unlocked .dock-btn.owner-only {
-    display: flex;
-  }
+  .dock-btn.owner-only { display: none; }
+  body.owner-unlocked .dock-btn.owner-only { display: flex; }
 
-  /* ================= LIGHTBOX & PIN MODAL ================= */
+  /* ================= MODALS & TOAST ================= */
   .modal-backdrop {
     position: fixed;
     inset: 0;
     z-index: 300;
-    background: rgba(0, 0, 0, 0.86);
-    backdrop-filter: blur(10px);
+    background: rgba(0, 0, 0, 0.88);
     display: none;
     align-items: center;
     justify-content: center;
@@ -645,25 +554,16 @@
   .modal-backdrop.open { display: flex; }
   .modal-box {
     width: 100%;
-    max-width: 360px;
+    max-width: 340px;
     background: var(--card);
     border: 1px solid var(--border);
     border-radius: 20px;
     padding: 22px;
     text-align: center;
   }
-  .modal-box h3 {
-    font-family: 'Syne', sans-serif;
-    margin-bottom: 6px;
-  }
-  .modal-box p {
-    font-size: 12.5px;
-    color: var(--muted);
-    margin-bottom: 14px;
-  }
   .lightbox-img {
     max-width: 100%;
-    max-height: 78dvh;
+    max-height: 75vh;
     border-radius: 16px;
     border: 1px solid var(--border);
   }
@@ -671,7 +571,7 @@
     position: fixed;
     top: 66px;
     left: 50%;
-    transform: translateX(-50%) translateY(-14px);
+    transform: translateX(-50%);
     z-index: 400;
     padding: 10px 16px;
     border-radius: 999px;
@@ -679,80 +579,60 @@
     color: #0B0B0D;
     font-size: 12.5px;
     font-weight: 700;
-    opacity: 0;
-    pointer-events: none;
-    transition: all 0.25s ease;
+    display: none;
   }
-  .toast.show {
-    opacity: 1;
-    transform: translateX(-50%) translateY(0);
-  }
+  .toast.show { display: block; }
 </style>
 </head>
 <body>
 
   <!-- ================= WELCOME COVER ================= -->
   <section id="welcomeCover">
-    <img id="coverHeroImg" class="cover-bg" src="" alt="Habib Sheikh" />
+    <img id="coverHeroImg" class="cover-bg" src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=1000&q=80" alt="Habib Sheikh" onerror="this.style.display='none'" />
     <div class="cover-scrim"></div>
     <div class="cover-content">
       <div class="pill-badge"><span class="dot-live"></span> Kolkata · Unisex Hairstylist</div>
       <h1 class="welcome-title">Welcome to<br><span>Habib Arena</span></h1>
-      <p class="welcome-sub" id="welcomeSubText">Haircuts, coloring, smoothing, nanoplastia & salon transformations by Habib Sheikh.</p>
-      <button class="btn-enter" id="enterArenaBtn" type="button">
-        Enter Portfolio
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+      <p class="welcome-sub">Haircuts, coloring, smoothing, nanoplastia & salon transformations by Habib Sheikh.</p>
+      <button class="btn-enter" type="button" onclick="enterArena()">
+        Enter Portfolio →
       </button>
     </div>
   </section>
 
   <!-- ================= MAIN APP ================= -->
   <div id="app">
-    <!-- Top Mini Bar -->
     <header class="top-mini-bar">
-      <div class="brand-mark" id="secretBrandTap">Habib <span>Arena</span></div>
-      <div class="availability-chip" id="topBadgeText">Open for Work</div>
+      <div class="brand-mark" onclick="handleSecretTap()">Habib <span>Arena</span></div>
+      <div class="availability-chip">Open for Work</div>
     </header>
 
-    <!-- PAGE 1: PROFILE -->
+    <!-- PROFILE -->
     <section class="page active" id="page-profile">
       <div class="hero-wrap">
-        <img id="profileHeroImg" class="hero-img" src="" alt="Habib Sheikh Portrait" />
+        <img id="profileHeroImg" class="hero-img" src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=1000&q=80" alt="Habib Sheikh" onerror="this.style.display='none'" />
         <div class="hero-scrim"></div>
         <div class="hero-content">
           <div class="pill-badge"><span class="dot-live"></span> L'Oréal Academy Certified</div>
-          <h2 class="hero-name" id="profileName">Habib Sheikh</h2>
+          <h2 class="hero-name" id="profileName" onclick="handleSecretTap()">Habib Sheikh</h2>
           <div class="hero-role" id="profileRole">Unisex Hairstylist · ELIXXiiR SALON, Behala</div>
           <p class="hero-bio" id="profileBio">5+ years of salon experience specializing in men's & women's haircuts, hair coloring, highlights, smoothing, nanoplastia, and hair botox.</p>
 
           <div class="stats-row">
-            <div class="stat-card">
-              <div class="stat-val" id="statExp">5+ yrs</div>
-              <div class="stat-lbl">Experience</div>
-            </div>
-            <div class="stat-card">
-              <div class="stat-val" id="statCert">2026</div>
-              <div class="stat-lbl">L'Oréal Cert.</div>
-            </div>
-            <div class="stat-card">
-              <div class="stat-val" id="statWorks">6+</div>
-              <div class="stat-lbl">Showcases</div>
-            </div>
+            <div class="stat-card"><div class="stat-val" id="statExp">5+ yrs</div><div class="stat-lbl">Experience</div></div>
+            <div class="stat-card"><div class="stat-val" id="statCert">2026</div><div class="stat-lbl">L'Oréal Cert.</div></div>
+            <div class="stat-card"><div class="stat-val" id="statWorks">6+</div><div class="stat-lbl">Showcases</div></div>
           </div>
 
           <div class="hero-actions">
-            <button class="btn-primary" type="button" data-go="photos">
-              View My Work
-            </button>
-            <a class="btn-secondary" id="heroWhatsappBtn" href="#" target="_blank" rel="noopener">
-              Hire / Contact
-            </a>
+            <button class="btn-primary" type="button" onclick="goToPage('photos')">View My Work</button>
+            <a class="btn-secondary" id="heroWhatsappBtn" href="#" target="_blank" rel="noopener">Hire / Contact</a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- PAGE 2: PHOTOS -->
+    <!-- PHOTOS -->
     <section class="page" id="page-photos">
       <div class="container">
         <div class="page-head">
@@ -760,26 +640,67 @@
           <p class="page-sub">Real haircuts, color transformations & salon finishes.</p>
         </div>
         <div class="chips" id="photoFilters">
-          <button class="chip active" data-filter="All">All</button>
-          <button class="chip" data-filter="Haircut">Haircut</button>
-          <button class="chip" data-filter="Color">Color</button>
-          <button class="chip" data-filter="Treatment">Treatment</button>
+          <button class="chip active" type="button" onclick="filterPhotos('All', this)">All</button>
+          <button class="chip" type="button" onclick="filterPhotos('Haircut', this)">Haircut</button>
+          <button class="chip" type="button" onclick="filterPhotos('Color', this)">Color</button>
+          <button class="chip" type="button" onclick="filterPhotos('Treatment', this)">Treatment</button>
         </div>
         <div class="photo-grid" id="photoGrid"></div>
       </div>
     </section>
 
-    <!-- PAGE 3: REELS / VIDEOS -->
+    <!-- REELS / VIDEOS -->
     <section class="page" id="page-reels">
       <div class="container">
         <div class="page-head">
           <h2 class="page-title">Reels & Videos</h2>
-          <p class="page-sub">Watch haircutting & styling transformations in action.</p>
+          <p class="page-sub">Tap any video to play.</p>
         </div>
         <div class="video-grid" id="videoGrid"></div>
       </div>
     </section>
 
-    <!-- PAGE 4: DETAILS -->
+    <!-- DETAILS -->
     <section class="page" id="page-details">
-    
+      <div class="container">
+        <div class="page-head">
+          <h2 class="page-title">Profile Details</h2>
+          <p class="page-sub">Experience, skills, training & direct contact.</p>
+        </div>
+        <div class="info-card">
+          <div class="card-h">Core Skills</div>
+          <div class="skill-tags" id="skillsList"></div>
+        </div>
+        <div class="info-card">
+          <div class="card-h">Salon Journey</div>
+          <div id="timelineList"></div>
+        </div>
+        <div class="info-card">
+          <div class="card-h">Contact & Links</div>
+          <div class="contact-row"><span>Location</span><strong id="detailLocation">Santoshpur / Behala, Kolkata</strong></div>
+          <div class="contact-row"><span>Phone / WhatsApp</span><a id="detailPhoneLink" href="#">+91 98765 43210</a></div>
+          <div class="contact-row"><span>Instagram</span><a id="detailInstaLink" href="#" target="_blank" rel="noopener">@habib_arena</a></div>
+          <div class="contact-row"><span>YouTube</span><a id="detailYtLink" href="#" target="_blank" rel="noopener">Habib Arena Channel</a></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HIDDEN OWNER EDIT -->
+    <section class="page" id="page-edit">
+      <div class="container">
+        <div class="page-head" style="display:flex;justify-content:space-between;align-items:center;">
+          <div>
+            <h2 class="page-title">Owner Edit</h2>
+            <p class="page-sub">Hidden panel. Lock when done.</p>
+          </div>
+          <button class="btn-del" type="button" onclick="lockOwner()">Lock</button>
+        </div>
+
+        <div class="info-card">
+          <div class="card-h">Profile Info & Hero Photo</div>
+          <div class="form-group"><label>Name</label><input id="editName" type="text" /></div>
+          <div class="form-group"><label>Role / Salon</label><input id="editRole" type="text" /></div>
+          <div class="form-group"><label>Bio</label><textarea id="editBio" rows="2"></textarea></div>
+          <div class="form-group"><label>Phone (with 91)</label><input id="editPhone" type="text" /></div>
+          <div class="form-group"><label>Hero Portrait URL</label><input id="editAvatarUrl" type="url" placeholder="assets/habib.jpg or https://..." /></div>
+          <button class="btn-primary" type="button" style="width:100%;" onclick="save
