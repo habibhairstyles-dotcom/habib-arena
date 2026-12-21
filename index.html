@@ -23,7 +23,6 @@
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
   html, body { width: 100%; min-height: 100%; background: var(--bg); color: var(--cream); font-family: 'DM Sans', sans-serif; overflow-x: hidden; }
 
-  /* Welcome Popup */
   #welcomeCover {
     position: fixed; inset: 0; z-index: 500;
     display: flex; flex-direction: column; justify-content: flex-end;
@@ -49,7 +48,6 @@
     font-family: 'Syne', sans-serif; font-weight: 800; font-size: 15px; cursor: pointer;
   }
 
-  /* App & Top Bar */
   #app { min-height: 100vh; padding-bottom: 104px; position: relative; z-index: 1; }
   .top-mini-bar {
     position: fixed; top: 0; left: 0; right: 0; z-index: 120;
@@ -63,7 +61,6 @@
   .page { display: none; min-height: 100vh; }
   .page.active { display: block; }
 
-  /* Full-Screen Portrait Profile */
   .hero-wrap {
     position: relative; width: 100%; min-height: 100vh;
     display: flex; flex-direction: column; justify-content: flex-end;
@@ -87,7 +84,6 @@
   .btn-primary { background: linear-gradient(135deg, var(--gold), #E8C547); color: #0B0B0D; }
   .btn-secondary { background: rgba(255,255,255,0.1); color: var(--cream); border: 1px solid var(--border); }
 
-  /* Inner Pages */
   .container { max-width: 680px; margin: 0 auto; padding: 72px 18px 24px; }
   .page-head { margin-bottom: 18px; }
   .page-title { font-family: 'Syne', sans-serif; font-size: 28px; font-weight: 800; }
@@ -130,7 +126,7 @@
   .owner-list-meta span { font-size: 11px; color: var(--muted); }
   .btn-del { padding: 6px 10px; border-radius: 8px; border: 1px solid rgba(248,113,113,0.4); background: rgba(248,113,113,0.12); color: var(--danger); font-size: 12px; font-weight: 700; cursor: pointer; }
 
-  /* Floating Dock */
+  /* Floating Dock — Edit button completely hidden for public */
   .bottom-dock {
     position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 9999; pointer-events: auto;
     display: flex; align-items: center; gap: 6px; padding: 8px 10px; border-radius: 999px;
@@ -153,7 +149,6 @@
 </head>
 <body>
 
-  <!-- Welcome Popup -->
   <section id="welcomeCover">
     <img id="coverHeroImg" class="cover-bg" src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=1000&q=80" alt="Habib Sheikh" onerror="this.style.display='none'" />
     <div class="cover-scrim"></div>
@@ -167,14 +162,12 @@
     </div>
   </section>
 
-  <!-- App -->
   <div id="app">
     <header class="top-mini-bar">
       <div class="brand-mark" onclick="handleSecretTap()">Habib <span>Arena</span></div>
       <div class="availability-chip">Open for Work</div>
     </header>
 
-    <!-- Profile -->
     <section class="page active" id="page-profile">
       <div class="hero-wrap">
         <img id="profileHeroImg" class="hero-img" src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=1000&q=80" alt="Habib Sheikh" onerror="this.style.display='none'" />
@@ -197,7 +190,6 @@
       </div>
     </section>
 
-    <!-- Photos -->
     <section class="page" id="page-photos">
       <div class="container">
         <div class="page-head">
@@ -214,7 +206,6 @@
       </div>
     </section>
 
-    <!-- Reels -->
     <section class="page" id="page-reels">
       <div class="container">
         <div class="page-head">
@@ -225,7 +216,6 @@
       </div>
     </section>
 
-    <!-- Details -->
     <section class="page" id="page-details">
       <div class="container">
         <div class="page-head">
@@ -244,7 +234,6 @@
       </div>
     </section>
 
-    <!-- Hidden Owner Edit -->
     <section class="page" id="page-edit">
       <div class="container">
         <div class="page-head" style="display:flex;justify-content:space-between;align-items:center;">
@@ -257,12 +246,14 @@
           <div class="form-group"><label>Role / Salon</label><input id="editRole" type="text" /></div>
           <div class="form-group"><label>Bio</label><textarea id="editBio" rows="2"></textarea></div>
           <div class="form-group"><label>Phone (with 91)</label><input id="editPhone" type="text" /></div>
+          <div class="form-group"><label>Hero Portrait Upload (Auto-compressed)</label><input id="uploadAvatarFile" type="file" accept="image/*" onchange="handleImageUpload(this, 'avatar')" /></div>
           <div class="form-group"><label>Hero Portrait URL</label><input id="editAvatarUrl" type="url" /></div>
           <button class="btn-primary" type="button" style="width:100%;" onclick="saveProfile()">Save Profile</button>
         </div>
         <div class="info-card">
           <div class="card-h">Add Work Photo</div>
-          <div class="form-group"><label>Image URL</label><input id="newPhotoUrl" type="url" /></div>
+          <div class="form-group"><label>Upload from Phone (Auto-compressed)</label><input id="uploadPhotoFile" type="file" accept="image/*" onchange="handleImageUpload(this, 'photo')" /></div>
+          <div class="form-group"><label>Or Image URL</label><input id="newPhotoUrl" type="url" /></div>
           <div class="form-group"><label>Title</label><input id="newPhotoTitle" type="text" /></div>
           <div class="form-group"><label>Category</label><select id="newPhotoCat"><option value="Haircut">Haircut</option><option value="Color">Color</option><option value="Treatment">Treatment</option></select></div>
           <button class="btn-primary" type="button" style="width:100%;" onclick="addPhoto()">Add Photo</button>
@@ -280,7 +271,6 @@
     </section>
   </div>
 
-  <!-- Floating Bottom Dock -->
   <nav class="bottom-dock">
     <button class="dock-btn active" type="button" data-go="profile" onclick="goToPage('profile')">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
@@ -292,7 +282,268 @@
     </button>
     <button class="dock-btn" type="button" data-go="reels" onclick="goToPage('reels')">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M10 8l6 4-6 4V8z"/></svg>
-      <span>Reels</span>
+      <span>Edit</span>
     </button>
-    <button class="dock-btn" type="button" data-go="details" onclick="goToPage('details')">
-      <svg viewBox="0 0 24 24" fill
+  </nav>
+
+  <div class="modal-backdrop" id="pinModal">
+    <div class="modal-box">
+      <h3 style="font-family:'Syne',sans-serif;margin-bottom:6px;">Owner Access</h3>
+      <p style="font-size:12.5px;color:var(--muted);margin-bottom:14px;">Enter secret PIN to unlock edit.</p>
+      <div class="form-group"><input id="pinInput" type="password" inputmode="numeric" maxlength="6" placeholder="PIN" style="text-align:center;letter-spacing:0.3em;font-size:18px;" /></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <button class="btn-secondary" type="button" onclick="closePin()">Cancel</button>
+        <button class="btn-primary" type="button" onclick="submitPin()">Unlock</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="lightboxModal" onclick="if(event.target===this)this.classList.remove('open')">
+    <div style="text-align:center;max-width:92vw;">
+      <img id="lightboxImg" class="lightbox-img" src="" alt="" />
+      <p id="lightboxCap" style="margin-top:10px;font-size:14px;font-weight:600;"></p>
+      <button class="btn-secondary" type="button" style="margin:12px auto 0;" onclick="document.getElementById('lightboxModal').classList.remove('open')">Close</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+<script>
+  var OWNER_PIN = "1234";
+  var STORAGE_KEY = "habib_arena_v7";
+
+  var DEFAULT_DATA = {
+    name: "Habib Sheikh",
+    role: "Unisex Hairstylist · ELIXXiiR SALON, Behala",
+    bio: "5+ years of salon experience specializing in men's & women's haircuts, hair coloring, highlights, smoothing, nanoplastia, and hair botox.",
+    location: "Santoshpur / Behala, Kolkata",
+    phone: "919876543210",
+    instaUrl: "https://instagram.com/",
+    ytUrl: "https://youtube.com/",
+    avatarUrl: "https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=1000&q=80",
+    exp: "5+ yrs",
+    cert: "2026",
+    skills: ["Men's Haircuts & Fades", "Women's Layer & Step Cuts", "Global Color & Highlights", "Nanoplastia & Hair Botox", "Smoothing & Straightening"],
+    timeline: [
+      { role: "Unisex Hairstylist — ELIXXiiR SALON", meta: "Behala, Kolkata · Current" },
+      { role: "Professional Hairdressing Certificate", meta: "L'Oréal Academy, Kolkata · 2026" },
+      { role: "Salon Experience (Lake Town, Sealdah, Jhansi, Sonapol)", meta: "2021 – Present" }
+    ],
+    photos: [
+      { id: "p1", url: "https://images.unsplash.com/photo-1622286342621-4bd786c2447c?auto=format&fit=crop&w=800&q=80", title: "Classic Fade & Styling", category: "Haircut" },
+      { id: "p2", url: "https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=800&q=80", title: "Glossy Color Finish", category: "Color" },
+      { id: "p3", url: "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=800&q=80", title: "Smoothing Treatment", category: "Treatment" },
+      { id: "p4", url: "https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=800&q=80", title: "Clean Beard & Taper", category: "Haircut" }
+    ],
+    videos: [
+      { id: "v1", url: "https://www.youtube.com/watch?v=aqz-KE-bpKQ", title: "Haircut Transformation Reel", category: "Haircut" },
+      { id: "v2", url: "https://www.youtube.com/watch?v=ScMzIvxBSi4", title: "Color & Styling Process", category: "Color" }
+    ]
+  };
+
+  function loadData() {
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) { var p = JSON.parse(raw); if (p && p.name && Array.isArray(p.photos)) return p; }
+    } catch (e) {}
+    return JSON.parse(JSON.stringify(DEFAULT_DATA));
+  }
+  function saveData() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) { showToast("Storage limit full"); } }
+
+  var state = loadData();
+  var currentFilter = "All";
+  var ownerUnlocked = false;
+  var tapCount = 0, tapTimer = null;
+
+  function showToast(msg) {
+    var t = document.getElementById("toast");
+    t.textContent = msg; t.classList.add("show");
+    setTimeout(function () { t.classList.remove("show"); }, 2000);
+  }
+
+  function goToPage(page) {
+    if (page === "edit" && !ownerUnlocked) return;
+    document.querySelectorAll(".page").forEach(function (el) { el.classList.remove("active"); });
+    var target = document.getElementById("page-" + page);
+    if (target) target.classList.add("active");
+    document.querySelectorAll(".dock-btn").forEach(function (b) { b.classList.toggle("active", b.getAttribute("data-go") === page); });
+    window.scrollTo(0, 0);
+  }
+
+  function handleSecretTap() {
+    tapCount++; clearTimeout(tapTimer);
+    tapTimer = setTimeout(function () { tapCount = 0; }, 900);
+    if (tapCount >= 3) {
+      tapCount = 0;
+      if (ownerUnlocked) goToPage("edit");
+      else { document.getElementById("pinInput").value = ""; document.getElementById("pinModal").classList.add("open"); }
+    }
+  }
+  function closePin() { document.getElementById("pinModal").classList.remove("open"); }
+  function submitPin() {
+    if (document.getElementById("pinInput").value.trim() === OWNER_PIN) {
+      ownerUnlocked = true; document.body.classList.add("owner-unlocked"); closePin(); populateOwnerForm(); goToPage("edit"); showToast("Owner Mode Unlocked");
+    } else showToast("Wrong PIN");
+  }
+  function lockOwner() { ownerUnlocked = false; document.body.classList.remove("owner-unlocked"); goToPage("profile"); }
+
+  function compressImage(file, maxW, quality, cb) {
+    var reader = new FileReader();
+    reader.onload = function (e) {
+      var img = new Image();
+      img.onload = function () {
+        var scale = Math.min(1, maxW / img.width);
+        var canvas = document.createElement("canvas");
+        canvas.width = Math.round(img.width * scale);
+        canvas.height = Math.round(img.height * scale);
+        var ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        cb(canvas.toDataURL("image/jpeg", quality));
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function handleImageUpload(input, mode) {
+    if (!input.files || !input.files[0]) return;
+    compressImage(input.files[0], 900, 0.72, function (dataUrl) {
+      if (mode === "avatar") {
+        document.getElementById("editAvatarUrl").value = dataUrl;
+        showToast("Portrait ready");
+      } else {
+        document.getElementById("newPhotoUrl").value = dataUrl;
+        showToast("Photo ready");
+      }
+    });
+  }
+
+  function getYouTubeId(url) {
+    if (!url) return "";
+    var m = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|shorts\/|embed\/))([A-Za-z0-9_-]{6,})/);
+    return m ? m[1] : "";
+  }
+  function filterPhotos(cat, btn) {
+    currentFilter = cat;
+    document.querySelectorAll("#photoFilters .chip").forEach(function (c) { c.classList.remove("active"); });
+    if (btn) btn.classList.add("active");
+    renderPhotos();
+  }
+
+  function renderProfile() {
+    var cImg = document.getElementById("coverHeroImg");
+    var pImg = document.getElementById("profileHeroImg");
+    if (cImg) { cImg.style.display = "block"; cImg.src = state.avatarUrl; }
+    if (pImg) { pImg.style.display = "block"; pImg.src = state.avatarUrl; }
+    document.getElementById("profileName").textContent = state.name;
+    document.getElementById("profileRole").textContent = state.role;
+    document.getElementById("profileBio").textContent = state.bio;
+    document.getElementById("statExp").textContent = state.exp;
+    document.getElementById("statCert").textContent = state.cert;
+    document.getElementById("statWorks").textContent = (state.photos.length + state.videos.length) + "+";
+    var wa = "https://wa.me/" + state.phone.replace(/\D/g, "") + "?text=" + encodeURIComponent("Hi Habib, I saw your Habib Arena portfolio.");
+    document.getElementById("heroWhatsappBtn").href = wa;
+    document.getElementById("detailLocation").textContent = state.location;
+    var pl = document.getElementById("detailPhoneLink"); pl.href = wa; pl.textContent = "+" + state.phone.replace(/\D/g, "");
+    document.getElementById("detailInstaLink").href = state.instaUrl;
+    document.getElementById("detailYtLink").href = state.ytUrl;
+
+    var sw = document.getElementById("skillsList"); sw.innerHTML = "";
+    state.skills.forEach(function (s) { var el = document.createElement("span"); el.className = "skill-tag"; el.textContent = s; sw.appendChild(el); });
+    var tw = document.getElementById("timelineList"); tw.innerHTML = "";
+    state.timeline.forEach(function (t) { var d = document.createElement("div"); d.className = "timeline-item"; d.innerHTML = "<div class='tl-role'></div><div class='tl-meta'></div>"; d.querySelector(".tl-role").textContent = t.role; d.querySelector(".tl-meta").textContent = t.meta; tw.appendChild(d); });
+  }
+
+  function renderPhotos() {
+    var grid = document.getElementById("photoGrid"); grid.innerHTML = "";
+    state.photos.filter(function (p) { return currentFilter === "All" || p.category === currentFilter; }).forEach(function (p) {
+      var card = document.createElement("div"); card.className = "photo-card";
+      card.innerHTML = "<img src='" + p.url + "' alt='' onerror=\"this.style.opacity='0'\" /><span class='photo-tag'></span><div class='photo-cap'></div>";
+      card.querySelector(".photo-tag").textContent = p.category;
+      card.querySelector(".photo-cap").textContent = p.title;
+      card.onclick = function () { document.getElementById("lightboxImg").src = p.url; document.getElementById("lightboxCap").textContent = p.title; document.getElementById("lightboxModal").classList.add("open"); };
+      grid.appendChild(card);
+    });
+  }
+
+  function renderVideos() {
+    var grid = document.getElementById("videoGrid"); grid.innerHTML = "";
+    state.videos.forEach(function (v) {
+      var card = document.createElement("div"); card.className = "video-card";
+      var isMp4 = /\.mp4(\?|$)/i.test(v.url || "");
+      var vid = getYouTubeId(v.url || "");
+      var mediaHtml = isMp4
+        ? "<video controls playsinline preload='metadata' style='width:100%;height:100%;object-fit:cover;background:#000;'><source src='" + v.url + "' type='video/mp4' /></video>"
+        : vid
+          ? "<div class='yt-poster' data-vid='" + vid + "' style='position:relative;width:100%;height:100%;cursor:pointer;background:#000;'><img src='https://i.ytimg.com/vi/" + vid + "/hqdefault.jpg' style='width:100%;height:100%;object-fit:cover;' /><span style='position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.35);font-size:32px;color:#fff;'>▶</span></div>"
+          : "<div style='display:flex;align-items:center;justify-content:center;height:100%;font-size:12px;color:#aaa;'>Open Link</div>";
+      card.innerHTML = "<div class='video-frame'>" + mediaHtml + "</div><div class='video-info'><div class='video-title'></div><div class='video-cat'></div></div>";
+      card.querySelector(".video-title").textContent = v.title;
+      card.querySelector(".video-cat").textContent = v.category;
+      var poster = card.querySelector(".yt-poster");
+      if (poster) poster.onclick = function () {
+        var id = poster.getAttribute("data-vid");
+        poster.outerHTML = "<iframe src='https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&playsinline=1' allow='autoplay; encrypted-media; picture-in-picture' allowfullscreen style='position:absolute;inset:0;width:100%;height:100%;border:none;'></iframe>";
+      };
+      grid.appendChild(card);
+    });
+  }
+
+  function renderOwnerLists() {
+    var pl = document.getElementById("ownerPhotoList"); pl.innerHTML = "";
+    state.photos.forEach(function (p, i) {
+      var r = document.createElement("div"); r.className = "owner-list-item";
+      r.innerHTML = "<img src='" + p.url + "' onerror=\"this.style.opacity='0'\" /><div class='owner-list-meta'><div></div><span></span></div><button class='btn-del' type='button'>Delete</button>";
+      r.querySelector("div div").textContent = p.title; r.querySelector("span").textContent = p.category;
+      r.querySelector("button").onclick = function () { state.photos.splice(i, 1); saveData(); renderAll(); };
+      pl.appendChild(r);
+    });
+    var vl = document.getElementById("ownerVideoList"); vl.innerHTML = "";
+    state.videos.forEach(function (v, i) {
+      var r = document.createElement("div"); r.className = "owner-list-item";
+      r.innerHTML = "<div class='owner-list-meta'><div></div><span></span></div><button class='btn-del' type='button'>Delete</button>";
+      r.querySelector("div div").textContent = v.title; r.querySelector("span").textContent = v.category;
+      r.querySelector("button").onclick = function () { state.videos.splice(i, 1); saveData(); renderAll(); };
+      vl.appendChild(r);
+    });
+  }
+
+  function populateOwnerForm() {
+    document.getElementById("editName").value = state.name;
+    document.getElementById("editRole").value = state.role;
+    document.getElementById("editBio").value = state.bio;
+    document.getElementById("editPhone").value = state.phone;
+    document.getElementById("editAvatarUrl").value = state.avatarUrl;
+    renderOwnerLists();
+  }
+  function saveProfile() {
+    state.name = document.getElementById("editName").value.trim() || state.name;
+    state.role = document.getElementById("editRole").value.trim() || state.role;
+    state.bio = document.getElementById("editBio").value.trim() || state.bio;
+    state.phone = document.getElementById("editPhone").value.trim() || state.phone;
+    var av = document.getElementById("editAvatarUrl").value.trim(); if (av) state.avatarUrl = av;
+    saveData(); renderAll(); showToast("Profile Saved");
+  }
+  function addPhoto() {
+    var url = document.getElementById("newPhotoUrl").value.trim();
+    var title = document.getElementById("newPhotoTitle").value.trim() || "Salon Work";
+    var cat = document.getElementById("newPhotoCat").value;
+    if (!url) { showToast("Upload or paste image"); return; }
+    state.photos.unshift({ id: "p" + Date.now(), url: url, title: title, category: cat });
+    document.getElementById("newPhotoUrl").value = ""; document.getElementById("newPhotoTitle").value = "";
+    saveData(); renderAll(); showToast("Photo Added");
+  }
+  function addVideo() {
+    var url = document.getElementById("newVideoUrl").value.trim();
+    var title = document.getElementById("newVideoTitle").value.trim() || "Haircut Reel";
+    var cat = document.getElementById("newVideoCat").value.trim() || "Reel";
+    if (!url) { showToast("Paste Video URL"); return; }
+    state.videos.unshift({ id: "v" + Date.now(), url: url, title: title, category: cat });
+    document.getElementById("newVideoUrl").value = ""; document.getElementById("newVideoTitle").value = "";
+    saveData(); renderAll(); showToast("Video Added");
+  }
+  function renderAll() { renderProfile(); renderPhotos(); renderVideos(); if (ownerUnlocked) renderOwnerLists(); }
+  renderAll();
+</script>
+</body>
+</html>
